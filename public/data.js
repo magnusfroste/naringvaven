@@ -100,9 +100,9 @@
       '. En tiondel av energin går förlorad som värme för varje steg, så högst upp finns minst kvar.';
   }
 
-  /* energiraden som visas på en färdig kedja (nivå 1 och 2) */
+  /* energiraden som visas på en färdig kedja – räknas ur uppgiftens egen startenergi */
   function energiledText(u) {
-    const start = ENERGI_START;
+    const start = u.energiStart || ENERGI_START;
     const steg = [];
     for (let i = 0; i < u.kedja.length; i++) steg.push(FMT(start / Math.pow(10, i)));
     return 'Energi: ' + steg.join(' → ') + ' enheter.';

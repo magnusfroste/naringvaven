@@ -213,8 +213,7 @@ function valjBricka(key) {
 function taBortSlot(k) {
   if (S.lage !== 'spel' || S.klar) return;
   if (!S.slot[k]) return;
-  S.slot.splice(k, 1);          // ta bort och skjut ihop så det aldrig blir hål
-  S.slot.push(null);
+  S.slot[k] = null;             // bara den rutan töms – de andra leden står kvar
   S.puls = [];
   ritaAllt();
   S.last = performance.now();

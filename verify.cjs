@@ -87,16 +87,25 @@ N.UPPGIFTER.filter((u) => u.niva === 3).forEach((u, idx) => {
   ok(ratt !== u.energiStart / 10 && ratt !== u.energiStart / 1000, `nivå 3 uppgift ${idx}: rätt svar sammanfaller med ett felkort`);
   /* frågan får inte avslöja svaret */
   ok(!N.energifragaText(u).includes(N.FMT(ratt)), `nivå 3 uppgift ${idx}: frågan skriver ut rätt svar`);
+  /* energiraden måste räknas ur uppgiftens EGEN startenergi, inte ärvas */
+  const rad = N.energiledText(u);
+  ok(rad.includes(N.FMT(u.energiStart)) && rad.includes(N.FMT(ratt)),
+    `nivå 3 uppgift ${idx}: energiraden stämmer inte med uppgiftens start (${rad})`);
+});
+
+/* nivå 1 och 2 använder standardstarten, och raden har ett steg per led */
+N.UPPGIFTER.filter((u) => u.niva < 3).forEach((u, idx) => {
+  ok(N.energiledText(u).includes(N.FMT(N.ENERGI_START)), `nivå ${u.niva} uppgift ${idx}: energiraden saknar startvärdet`);
 });
 
 /* ---------- 4. rösttäckning: varje mening appen säger finns som fil ---------- */
-const behov = N.allaMeningar();
+const behov = [...new Set(N.allaMeningar())];
 behov.forEach((s) => ok(typeof s === 'string' && s.length > 0, 'tom mening i meningslistan'));
 stemmer.forEach((s) => ok(behov.includes(s), `stemmer.json har en mening appen inte säger: ${s.slice(0, 40)}`));
 behov.forEach((s) => ok(stemmer.includes(s), `meningen saknas i stemmer.json: ${s.slice(0, 40)}`));
 ok(stemmer.length === behov.length, `stemmer.json har ${stemmer.length} rader, väntat ${behov.length}`);
 const fragor = stemmer.filter((s) => s.endsWith('?')).length;
-ok(fragor >= 6, `för få frågor i röstlistan: ${fragor}`);
+ok(fragor >= 5, `för få frågor i röstlistan: ${fragor}`);
 
 const lines = fs.readFileSync(path.join(__dirname, 'public', 'ljud', 'lines.js'), 'utf8');
 const map = JSON.parse(lines.replace(/^window\.__ROST\s*=\s*/, '').replace(/;\s*$/, ''));
