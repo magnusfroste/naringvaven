@@ -43,8 +43,9 @@ const ART = {
       <g><ellipse cx="50" cy="20" rx="13" ry="18" fill="#E480B8"/><ellipse cx="50" cy="60" rx="13" ry="18" fill="#E480B8"/>
       <ellipse cx="30" cy="40" rx="18" ry="13" fill="#F0A6CE"/><ellipse cx="70" cy="40" rx="18" ry="13" fill="#F0A6CE"/>
       <circle cx="50" cy="40" r="12" fill="#F5C64A"/></g></svg>`,
-  tall: () => `<svg viewBox="0 0 100 100" role="img" aria-label="Tall"><rect x="45" y="66" width="10" height="28" fill="#8A5A33"/>
-      <path d="M50 8 L74 42 H26z" fill="#2F6E3C"/><path d="M50 24 L78 60 H22z" fill="#37804A"/></svg>`,
+  tall: () => `<svg viewBox="0 0 100 100" role="img" aria-label="Tall"><rect x="45" y="30" width="10" height="64" fill="#B5652F"/>
+      <path d="M50 52 L34 40 M50 44 L66 32" stroke="#B5652F" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="50" cy="22" rx="30" ry="13" fill="#2F6E3C"/><ellipse cx="32" cy="36" rx="16" ry="9" fill="#37804A"/><ellipse cx="68" cy="30" rx="16" ry="9" fill="#37804A"/></svg>`,
   larv: () => `<svg viewBox="0 0 100 100" role="img" aria-label="Larv"><circle cx="26" cy="52" r="13" fill="#7FA84B"/><circle cx="45" cy="50" r="14" fill="#8FBB57"/>
       <circle cx="66" cy="48" r="15" fill="#7FA84B"/><circle cx="85" cy="46" r="14" fill="#8FBB57"/>
       <circle cx="87" cy="40" r="3" fill="#2C2A26"/><path d="M96 46 l8 -4" stroke="#2C2A26" stroke-width="2.5"/><path d="M14 52 l-8 3" stroke="#2C2A26" stroke-width="2.5"/></svg>`,
@@ -70,13 +71,16 @@ const ART = {
       <circle cx="38" cy="46" r="14" fill="#F2E7D2"/><circle cx="62" cy="46" r="14" fill="#F2E7D2"/>
       <circle cx="38" cy="46" r="6" fill="#2C2A26"/><circle cx="62" cy="46" r="6" fill="#2C2A26"/>
       <path d="M50 54 l-6 12 h12z" fill="#E08A2E"/><ellipse cx="50" cy="76" rx="16" ry="12" fill="#A88A66"/></svg>`,
-  rav: () => `<svg viewBox="0 0 100 100" role="img" aria-label="Räv"><path d="M14 72 q-10 -20 8 -28 q-2 -18 10 -22 q-2 12 8 16" fill="#D97A2E"/>
-      <ellipse cx="54" cy="64" rx="30" ry="20" fill="#E08A34"/>
-      <path d="M78 60 L98 46 L94 70 L84 76 Z" fill="#E89A48"/>
-      <circle cx="88" cy="57" r="2.6" fill="#2C2A26"/>
-      <path d="M94 50 l6 4 l-6 4z" fill="#C0392B"/>
-      <path d="M40 58 q10 14 22 14" stroke="#C98A4E" stroke-width="3" fill="none"/>
-      <g stroke="#C98A4E" stroke-width="4" stroke-linecap="round"><line x1="42" y1="80" x2="40" y2="92"/><line x1="64" y1="80" x2="68" y2="92"/></g></svg>`
+  rav: () => `<svg viewBox="0 0 100 100" role="img" aria-label="Räv">
+      <path d="M30 62 Q6 60 6 40 Q18 52 34 54 Z" fill="#D97A2E"/><path d="M6 40 Q4 30 12 26 Q12 38 18 46 Z" fill="#FFFFFF"/>
+      <ellipse cx="48" cy="62" rx="24" ry="14" fill="#E08A34"/>
+      <rect x="32" y="70" width="6" height="16" rx="2" fill="#3A2A20"/><rect x="58" y="70" width="6" height="16" rx="2" fill="#3A2A20"/>
+      <path d="M62 58 Q70 62 66 72 Q58 70 56 62 Z" fill="#FFFFFF"/>
+      <path d="M64 30 L68 44 L76 40 Z" fill="#E08A34"/><path d="M80 28 L80 42 L86 42 Z" fill="#E08A34"/>
+      <path d="M66 32 L69 41 L73 39 Z" fill="#3A2A20"/><path d="M81 31 L81 40 L84 40 Z" fill="#3A2A20"/>
+      <path d="M60 50 Q62 38 76 38 Q86 40 98 52 Q90 58 74 58 Q62 58 60 50 Z" fill="#E08A34"/>
+      <path d="M76 56 Q88 56 98 52 Q90 60 76 60 Z" fill="#FFFFFF"/>
+      <circle cx="97" cy="52" r="3" fill="#2C2A26"/><circle cx="77" cy="46" r="2.6" fill="#2C2A26"/></svg>`
 };
 
 function artNyckel(k) { return ART[k] ? ART[k]() : ''; }
